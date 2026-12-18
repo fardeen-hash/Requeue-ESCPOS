@@ -1,498 +1,484 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bgDark"
+    android:background="@color/paper"
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Header Card (Matching Screenshot 2) -->
+        <!-- Header -->
+        <TextView
+            style="@style/T.Stamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REQUE PRINT" />
+
+        <TextView
+            style="@style/T.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="Thermal printer" />
+
+        <!-- Object tile: the printer itself -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="288dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_tile">
+
+            <TextView
+                android:id="@+id/tv_conn_type"
+                style="@style/T.Stamp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="16dp"
+                android:text="BLUETOOTH" />
+
+            <TextView
+                android:id="@+id/tv_printer_state"
+                style="@style/Chip"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                android:text="● NOT SET" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="144dp"
+                    android:layout_height="144dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_printer_line" />
+
+                <View
+                    android:layout_width="104dp"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/contact_shadow" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_printer_name"
+                        style="@style/T.Name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="No printer selected" />
+
+                    <TextView
+                        android:id="@+id/tv_printer_mac"
+                        style="@style/T.Value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/ink2"
+                        android:text="00:00:00:00:00:00" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_paper"
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="80MM" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Printer actions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@color/cardDark"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="-4dp"
+            android:layout_marginEnd="-4dp"
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tv_printer_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Printer001-D048"
-                android:textColor="@color/textPrimary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_printer_mac"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="14:D7:25:68:D0:48"
-                android:textColor="@color/textSecondary"
-                android:textSize="13sp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Toggle: Enabled -->
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_enabled"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:text="Enabled"
-                android:textColor="@color/textPrimary"
-                android:textSize="14sp"
-                android:checked="true"
-                app:thumbTint="@color/accentPurple"
-                app:trackTint="#554B75" />
-
-            <!-- Toggle: Default printer -->
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_default"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:text="Default printer"
-                android:textColor="@color/textPrimary"
-                android:textSize="14sp"
-                android:checked="true"
-                app:thumbTint="@color/accentPurple"
-                app:trackTint="#554B75" />
-
-            <!-- Toggle: Keep connection alive -->
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_keep_alive"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:text="Keep connection alive"
-                android:textColor="@color/textPrimary"
-                android:textSize="14sp"
-                android:checked="true"
-                app:thumbTint="@color/accentPurple"
-                app:trackTint="#554B75" />
-
-            <!-- Button: Delete this printer / Select device -->
             <Button
                 android:id="@+id/btn_delete_printer"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:text="Change / Select Printer"
-                android:textColor="@color/textPrimary"
-                android:background="@color/btnDark"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp" />
+                style="@style/Btn.Secondary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Change printer" />
+
+            <Button
+                android:id="@+id/btn_print_test_page"
+                style="@style/Btn.Primary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Print test page" />
         </LinearLayout>
 
-        <!-- Form Rows (Matching Screenshot 2) -->
+        <!-- Server printing -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="4dp">
+            android:id="@+id/btn_relay"
+            style="@style/Tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="64dp"
+            android:orientation="horizontal"
+            android:stateListAnimator="@animator/press_tile">
 
-            <!-- Driver -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="0dp"
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Driver"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <Spinner
-                    android:id="@+id/sp_driver"
-                    android:layout_width="140dp"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/ThemeOverlay.AppCompat.Dark" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Media type -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                    android:text="RELAY" />
 
                 <TextView
-                    android:layout_width="0dp"
+                    style="@style/T.Body"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Media type"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <Spinner
-                    android:id="@+id/sp_media_type"
-                    android:layout_width="140dp"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/ThemeOverlay.AppCompat.Dark" />
+                    android:layout_marginTop="2dp"
+                    android:text="ReQue server printing" />
             </LinearLayout>
 
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Dithering -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Dithering"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <Spinner
-                    android:id="@+id/sp_dithering"
-                    android:layout_width="140dp"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/ThemeOverlay.AppCompat.Dark" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- DPI -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="DPI"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_dpi"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="number"
-                    android:text="203"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Paper width (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Paper width (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_paper_width"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="8.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Paper height (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Paper height (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_paper_height"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="8.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Left margin (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Left margin (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_margin_left"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="0.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Top margin (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Top margin (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_margin_top"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="0.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Right margin (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Right margin (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_margin_right"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="0.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Bottom margin (cm) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Bottom margin (cm)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_margin_bottom"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="0.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Speed limit (cm/s) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Speed limit (cm/s)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_speed_limit"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="2.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Delay per label (s) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Delay per label (s)"
-                    android:textColor="@color/textSecondary"
-                    android:textSize="14sp" />
-
-                <EditText
-                    android:id="@+id/et_delay_label"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:inputType="numberDecimal"
-                    android:text="0.0"
-                    android:textColor="@color/textPrimary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dividerDark" />
-
-            <!-- Skip white space at page end -->
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_skip_whitespace"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="Skip white space at page end"
-                android:textColor="@color/textSecondary"
-                android:textSize="14sp"
-                android:checked="true"
-                app:thumbTint="@color/accentPurple"
-                app:trackTint="#554B75" />
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_arrow_right" />
         </LinearLayout>
 
-        <!-- Bottom Action: Print test page (Matching Screenshot 2) -->
-        <Button
-            android:id="@+id/btn_print_test_page"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="Print test page"
-            android:textColor="@color/textPrimary"
-            android:background="@color/cardDark"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="16dp" />
+        <!-- Live status: the one night tile -->
+        <LinearLayout style="@style/Tile.Night">
 
-        <!-- Collapsible System Status / Quick Actions -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@color/cardDark"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/nightInk3"
+                    android:text="ANDROID PRINT SERVICE" />
+
+                <TextView
+                    android:id="@+id/tv_service_status"
+                    style="@style/Chip"
+                    android:text="● CHECKING" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tv_service_status"
+                style="@style/T.Small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Android Print Service: Active"
-                android:textColor="#34D399"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="12dp"
+                android:textColor="@color/nightInk"
+                android:text="Lets Chrome and web apps print straight to this printer" />
+
+            <Button
+                android:id="@+id/btn_system_print_settings"
+                style="@style/Btn.Quiet"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="-16dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="-8dp"
+                android:textColor="@color/nightInk"
+                android:text="Open print settings" />
+        </LinearLayout>
+
+        <!-- Behaviour -->
+        <LinearLayout style="@style/Tile">
+
+            <LinearLayout style="@style/Heading">
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BEHAVIOUR" />
+            </LinearLayout>
+
+            <View style="@style/Rule.Strong" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_enabled"
+                style="@style/Switch"
+                android:text="Enabled" />
+
+            <View style="@style/Rule" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_default"
+                style="@style/Switch"
+                android:text="Default printer" />
+
+            <View style="@style/Rule" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_keep_alive"
+                style="@style/Switch"
+                android:layout_marginBottom="-12dp"
+                android:text="Keep connection alive" />
+        </LinearLayout>
+
+        <!-- Output -->
+        <LinearLayout style="@style/Tile">
+
+            <LinearLayout style="@style/Heading">
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OUTPUT" />
+            </LinearLayout>
+
+            <View style="@style/Rule.Strong" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="Driver" />
+                <Spinner android:id="@+id/sp_driver" style="@style/Picker" />
+            </LinearLayout>
+
+            <View style="@style/Rule" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="Media type" />
+                <Spinner android:id="@+id/sp_media_type" style="@style/Picker" />
+            </LinearLayout>
+
+            <View style="@style/Rule" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="Dithering" />
+                <Spinner android:id="@+id/sp_dithering" style="@style/Picker" />
+            </LinearLayout>
+
+            <View style="@style/Rule" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="DPI" />
+                <EditText
+                    android:id="@+id/et_dpi"
+                    style="@style/Field"
+                    android:inputType="number"
+                    android:text="203" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Paper -->
+        <LinearLayout style="@style/Tile">
+
+            <LinearLayout style="@style/Heading">
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="PAPER" />
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="[MM]" />
+            </LinearLayout>
+
+            <View style="@style/Rule.Strong" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
+                android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btn_save"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Save Settings"
-                    android:textColor="#FFFFFF"
-                    android:background="@color/colorPrimary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/FieldLabel" android:text="Width" />
+                    <EditText
+                        android:id="@+id/et_paper_width"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:inputType="numberDecimal"
+                        android:text="80" />
+                </LinearLayout>
 
-                <Button
-                    android:id="@+id/btn_system_print_settings"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="OS Settings"
-                    android:textColor="@color/textPrimary"
-                    android:background="@color/btnDark"
-                    android:textSize="12sp"
-                    android:layout_marginStart="8dp" />
+                    android:layout_marginStart="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/FieldLabel" android:text="Height" />
+                    <EditText
+                        android:id="@+id/et_paper_height"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:inputType="numberDecimal"
+                        android:text="0" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/FieldLabel"
+                android:paddingTop="16dp"
+                android:text="Margins" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Left" />
+                    <EditText
+                        android:id="@+id/et_margin_left"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:contentDescription="Left margin in millimetres"
+                        android:inputType="numberDecimal"
+                        android:text="0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Top" />
+                    <EditText
+                        android:id="@+id/et_margin_top"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:contentDescription="Top margin in millimetres"
+                        android:inputType="numberDecimal"
+                        android:text="0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Right" />
+                    <EditText
+                        android:id="@+id/et_margin_right"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:contentDescription="Right margin in millimetres"
+                        android:inputType="numberDecimal"
+                        android:text="0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:orientation="vertical">
+                    <TextView style="@style/T.Small" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Bottom" />
+                    <EditText
+                        android:id="@+id/et_margin_bottom"
+                        style="@style/Field"
+                        android:layout_width="match_parent"
+                        android:contentDescription="Bottom margin in millimetres"
+                        android:inputType="numberDecimal"
+                        android:text="0" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
+
+        <!-- Timing -->
+        <LinearLayout style="@style/Tile">
+
+            <LinearLayout style="@style/Heading">
+                <TextView
+                    style="@style/T.Stamp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TIMING" />
+            </LinearLayout>
+
+            <View style="@style/Rule.Strong" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="Speed limit (cm/s)" />
+                <EditText
+                    android:id="@+id/et_speed_limit"
+                    style="@style/Field"
+                    android:inputType="numberDecimal"
+                    android:text="2.0" />
+            </LinearLayout>
+
+            <View style="@style/Rule" />
+
+            <LinearLayout style="@style/SpecRow">
+                <TextView style="@style/SpecLabel" android:text="Delay per label (s)" />
+                <EditText
+                    android:id="@+id/et_delay_label"
+                    style="@style/Field"
+                    android:inputType="numberDecimal"
+                    android:text="0.0" />
+            </LinearLayout>
+
+            <View style="@style/Rule" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_skip_whitespace"
+                style="@style/Switch"
+                android:layout_marginBottom="-12dp"
+                android:text="Skip white space at page end" />
+        </LinearLayout>
+
+        <!-- Commit -->
+        <Button
+            android:id="@+id/btn_save"
+            style="@style/Btn.Primary"
+            android:layout_marginStart="-4dp"
+            android:layout_marginEnd="-4dp"
+            android:layout_marginTop="12dp"
+            android:text="Save settings" />
 
     </LinearLayout>
 </ScrollView>

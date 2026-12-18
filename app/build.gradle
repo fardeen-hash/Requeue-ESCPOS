@@ -10,8 +10,8 @@ android {
         applicationId "com.reque.printer"
         minSdk 21
         targetSdk 34
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -54,8 +54,12 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'com.github.anastaciocintra:escpos-coffee:2.0.2'
+    // socket.io 2.x Java client talks to the server's socket.io 4; it brings OkHttp (reused for the tRPC calls).
+    implementation('io.socket:socket.io-client:2.1.0') { exclude group: 'org.json', module: 'json' }
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
 
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013' // android.jar's org.json is a stub in unit tests
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }
