@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- instrument-ui tokens, dark theme. -->
+<resources>
+    <color name="paper">#0F0F0F</color>
+    <color name="tile">#1B1B1B</color>
+    <color name="sunk">#080808</color>
+    <color name="tileActive">#262626</color>
+    <color name="night">#E8E8E7</color>
+    <color name="nightInk">#111111</color>
+    <color name="nightInk3">#555555</color>
+    <color name="ink">#EDEDED</color>
+    <color name="ink2">#BBBBBB</color>
+    <color name="ink3">#949494</color>
+    <color name="rule">#21EDEDED</color>
+    <color name="ruleStrong">#61EDEDED</color>
+    <color name="danger">#F2B8B5</color>
+    <color name="ok">#8FD19E</color>
+    <color name="contactShadow">#8C000000</color>
+    <color name="thumb">@color/ink</color>
+    <bool name="lightBars">false</bool>
+</resources>

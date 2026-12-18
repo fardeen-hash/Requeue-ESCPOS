@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected value inside a picker well: mono value + thin chevron. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/T.Value"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:gravity="center_vertical"
+    android:textSize="14sp"
+    android:singleLine="true"
+    android:ellipsize="end"
+    android:drawableEnd="@drawable/ic_chevron_down"
+    android:drawablePadding="8dp" />

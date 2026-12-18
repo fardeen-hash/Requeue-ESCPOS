@@ -8,7 +8,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -24,6 +23,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import android.util.Base64;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -71,6 +71,9 @@ public class MainActivity extends AppCompatActivity {
     private Button btnSave;
     private Button btnSystemPrintSettings;
     private TextView tvServiceStatus;
+    private TextView tvConnType;
+    private TextView tvPrinterState;
+    private TextView tvPaper;
 
     private PrinterConfig config;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -84,11 +87,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        findViewById(R.id.btn_relay).setOnClickListener(v -> startActivity(new Intent(this, com.reque.printer.relay.RelayActivity.class)));
         initViews();
         setupSpinners();
         loadConfigToUi();
         checkPermissions();
         handleIncomingPrintIntent(getIntent());
+        if (savedInstanceState == null) Ui.settle((ViewGroup) findViewById(R.id.root));
     }
 
     @Override
@@ -129,6 +134,9 @@ public class MainActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btn_save);
         btnSystemPrintSettings = findViewById(R.id.btn_system_print_settings);
         tvServiceStatus = findViewById(R.id.tv_service_status);
+        tvConnType = findViewById(R.id.tv_conn_type);
+        tvPrinterState = findViewById(R.id.tv_printer_state);
+        tvPaper = findViewById(R.id.tv_paper);
 
         btnDeletePrinter.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -141,6 +149,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 saveConfigFromUi();
+                renderPrinterTile();
                 Toast.makeText(MainActivity.this, "Settings saved", Toast.LENGTH_SHORT).show();
             }
         });
@@ -169,13 +178,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupSpinners() {
-        ArrayAdapter<String> driverAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, DRIVER_OPTIONS);
+        ArrayAdapter<String> driverAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, DRIVER_OPTIONS);
+        driverAdapter.setDropDownViewResource(R.layout.spinner_dropdown);
         spDriver.setAdapter(driverAdapter);
 
-        ArrayAdapter<String> mediaAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, MEDIA_OPTIONS);
+        ArrayAdapter<String> mediaAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, MEDIA_OPTIONS);
+        mediaAdapter.setDropDownViewResource(R.layout.spinner_dropdown);
         spMediaType.setAdapter(mediaAdapter);
 
-        ArrayAdapter<String> ditherAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, DITHER_OPTIONS);
+        ArrayAdapter<String> ditherAdapter = new ArrayAdapter<>(this, R.layout.spinner_item, DITHER_OPTIONS);
+        ditherAdapter.setDropDownViewResource(R.layout.spinner_dropdown);
         spDithering.setAdapter(ditherAdapter);
     }
 
@@ -185,14 +197,10 @@ public class MainActivity extends AppCompatActivity {
         if (config.getBluetoothName() != null && !config.getBluetoothName().isEmpty() && !"Not Configured".equals(config.getBluetoothName())) {
             tvPrinterName.setText(config.getBluetoothName());
         } else {
-            tvPrinterName.setText("Thermal POS Printer");
+            tvPrinterName.setText("No printer selected");
         }
 
-        if (config.getBluetoothMac() != null && !config.getBluetoothMac().isEmpty()) {
-            tvPrinterMac.setText(config.getBluetoothMac());
-        } else {
-            tvPrinterMac.setText("Tap 'Change / Select Printer' below");
-        }
+        setMacLine();
 
         switchEnabled.setChecked(config.isEnabled());
         switchDefault.setChecked(config.isDefaultPrinter());
@@ -203,15 +211,43 @@ public class MainActivity extends AppCompatActivity {
         setSpinnerSelection(spDithering, DITHER_OPTIONS, config.getDithering());
 
         etDpi.setText(String.valueOf(config.getDpi()));
-        etPaperWidth.setText(String.format(java.util.Locale.US, "%.1f", config.getPaperWidthCm()));
-        etPaperHeight.setText(String.format(java.util.Locale.US, "%.1f", config.getPaperHeightCm()));
-        etMarginLeft.setText(String.format(java.util.Locale.US, "%.1f", config.getMarginLeftCm()));
-        etMarginTop.setText(String.format(java.util.Locale.US, "%.1f", config.getMarginTopCm()));
-        etMarginRight.setText(String.format(java.util.Locale.US, "%.1f", config.getMarginRightCm()));
-        etMarginBottom.setText(String.format(java.util.Locale.US, "%.1f", config.getMarginBottomCm()));
+        etPaperWidth.setText(mm(config.getPaperWidthCm()));
+        etPaperHeight.setText(mm(config.getPaperHeightCm()));
+        etMarginLeft.setText(mm(config.getMarginLeftCm()));
+        etMarginTop.setText(mm(config.getMarginTopCm()));
+        etMarginRight.setText(mm(config.getMarginRightCm()));
+        etMarginBottom.setText(mm(config.getMarginBottomCm()));
         etSpeedLimit.setText(String.format(java.util.Locale.US, "%.1f", config.getSpeedLimit()));
         etDelayLabel.setText(String.format(java.util.Locale.US, "%.1f", config.getDelayPerLabel()));
         switchSkipWhitespace.setChecked(config.isSkipWhitespace());
+        renderPrinterTile();
+    }
+
+    /** MAC address in mono; the "none yet" sentence in sans. */
+    private void setMacLine() {
+        String mac = config.getBluetoothMac();
+        boolean has = mac != null && !mac.isEmpty();
+        tvPrinterMac.setText(has ? mac : "Pick a paired Bluetooth printer");
+        Ui.font(tvPrinterMac, has ? R.style.T_Value : R.style.T_Small);
+    }
+
+    /** Corner stamps and status chip on the printer tile, from the saved config. */
+    private void renderPrinterTile() {
+        tvConnType.setText(PrinterConfig.TYPE_NETWORK.equals(config.getConnectionType()) ? "NETWORK" : "BLUETOOTH");
+        tvPaper.setText(Math.round(config.getPaperWidthCm() * 10) + "MM");
+        if (!config.isConfigured()) Ui.chip(tvPrinterState, "NOT SET", R.color.danger);
+        else if (!config.isEnabled()) Ui.chip(tvPrinterState, "DISABLED", R.color.ink3);
+        else Ui.chip(tvPrinterState, "READY", R.color.ok);
+    }
+
+    /** Paper sizes are stored in cm but shown in mm, the unit thermal paper is sold in (80, 58). */
+    static String mm(float cm) {
+        String s = String.format(java.util.Locale.US, "%.1f", cm * 10);
+        return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;
+    }
+
+    private static float cmFromMm(EditText e) {
+        return Float.parseFloat(e.getText().toString().trim()) / 10f;
     }
 
     private void setSpinnerSelection(Spinner spinner, String[] options, String value) {
@@ -240,22 +276,22 @@ public class MainActivity extends AppCompatActivity {
         }
 
         try {
-            config.setPaperWidthCm(Float.parseFloat(etPaperWidth.getText().toString().trim()));
+            config.setPaperWidthCm(cmFromMm(etPaperWidth));
         } catch (Exception e) {
             config.setPaperWidthCm(8.0f);
         }
 
         try {
-            config.setPaperHeightCm(Float.parseFloat(etPaperHeight.getText().toString().trim()));
+            config.setPaperHeightCm(cmFromMm(etPaperHeight));
         } catch (Exception e) {
             config.setPaperHeightCm(0.0f);
         }
 
         try {
-            config.setMarginLeftCm(Float.parseFloat(etMarginLeft.getText().toString().trim()));
-            config.setMarginTopCm(Float.parseFloat(etMarginTop.getText().toString().trim()));
-            config.setMarginRightCm(Float.parseFloat(etMarginRight.getText().toString().trim()));
-            config.setMarginBottomCm(Float.parseFloat(etMarginBottom.getText().toString().trim()));
+            config.setMarginLeftCm(cmFromMm(etMarginLeft));
+            config.setMarginTopCm(cmFromMm(etMarginTop));
+            config.setMarginRightCm(cmFromMm(etMarginRight));
+            config.setMarginBottomCm(cmFromMm(etMarginBottom));
             config.setSpeedLimit(Float.parseFloat(etSpeedLimit.getText().toString().trim()));
             config.setDelayPerLabel(Float.parseFloat(etDelayLabel.getText().toString().trim()));
         } catch (Exception ignored) {}
@@ -303,7 +339,8 @@ public class MainActivity extends AppCompatActivity {
                 config.save(MainActivity.this);
 
                 tvPrinterName.setText(config.getBluetoothName());
-                tvPrinterMac.setText(config.getBluetoothMac());
+                setMacLine();
+                renderPrinterTile();
                 Toast.makeText(MainActivity.this, "Selected: " + config.getBluetoothName(), Toast.LENGTH_SHORT).show();
             }
         });
@@ -323,13 +360,8 @@ public class MainActivity extends AppCompatActivity {
     private void updateServiceStatus() {
         if (tvServiceStatus == null) return;
         boolean enabled = isPrintServiceEnabled();
-        if (enabled) {
-            tvServiceStatus.setText("âœ” Android Print Service: Active & Ready");
-            tvServiceStatus.setTextColor(Color.parseColor("#34D399"));
-        } else {
-            tvServiceStatus.setText("âš ï¸ Android Print Service: OFF (Tap to enable)");
-            tvServiceStatus.setTextColor(Color.parseColor("#F87171"));
-        }
+        if (enabled) Ui.chip(tvServiceStatus, "ACTIVE", R.color.ok);
+        else Ui.chip(tvServiceStatus, "OFF", R.color.danger);
     }
 
     private void promptEnablePrintService() {

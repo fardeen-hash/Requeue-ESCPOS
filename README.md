@@ -46,7 +46,7 @@ In addition to system printing, the app registers a `rawbt:` URL scheme handler 
    - **Network (TCP/IP)**: Direct raw socket printing to Wi-Fi/Ethernet printers (standard port `9100`).
 5. **Drop-in RawBT Compatibility**:
    - Accepts incoming `rawbt:base64,...` intents, decodes the raw ESC/POS bytes, and writes them straight to the connected printer.
-6. **Dark-Themed Settings UI**:
+6. **Settings UI (instrument style, follows system light/dark)**:
    - Complete configuration interface for paired Bluetooth selection, network endpoints, dithering mode, custom margins, speed limit, and self-test printing.
 
 ---
@@ -69,3 +69,9 @@ When visiting your POS or billing web application in Google Chrome or any browse
 1. Trigger `window.print()` or tap **Print Bill**.
 2. In Android's print preview dialog, select **ReQue Thermal POS (80mm)**.
 3. Tap the Print button.
+
+---
+
+## Server print relay
+
+The app can also act as a ReQue print relay: sign in once and the phone prints the branch's kitchen tickets and bills to network printers in the background. See [docs/relay-mode.md](docs/relay-mode.md) (sign-in, notification, battery setting, limitations, manual phone test).

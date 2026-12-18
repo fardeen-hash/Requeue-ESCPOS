@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thermal printer drawn as a thin line object (Lucide "printer" geometry). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M6,18H4a2,2 0,0 1,-2 -2v-5a2,2 0,0 1,2 -2h16a2,2 0,0 1,2 2v5a2,2 0,0 1,-2 2h-2M6,9V3a1,1 0,0 1,1 -1h10a1,1 0,0 1,1 1v6M7,14h10a1,1 0,0 1,1 1v6a1,1 0,0 1,-1 1H7a1,1 0,0 1,-1 -1v-6a1,1 0,0 1,1 -1z"
+        android:strokeColor="@color/ink"
+        android:strokeWidth="0.42"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

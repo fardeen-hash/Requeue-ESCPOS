@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Input well: sunk fill, no border at rest, 1dp ink ring on focus. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/sunk" />
+            <stroke android:width="1dp" android:color="@color/ink" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/sunk" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</selector>

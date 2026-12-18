@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Press: sink in 70ms on finger down, spring back on release. The click fires as normal; this never delays it. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:state_enabled="true">
+        <set>
+            <objectAnimator android:propertyName="scaleX" android:valueTo="0.97" android:valueType="floatType" android:duration="70" android:interpolator="@interpolator/down" />
+            <objectAnimator android:propertyName="scaleY" android:valueTo="0.97" android:valueType="floatType" android:duration="70" android:interpolator="@interpolator/down" />
+            <objectAnimator android:propertyName="translationY" android:valueTo="1dp" android:valueType="floatType" android:duration="70" android:interpolator="@interpolator/down" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator android:propertyName="scaleX" android:valueTo="1" android:valueType="floatType" android:duration="234" android:interpolator="@interpolator/press" />
+            <objectAnimator android:propertyName="scaleY" android:valueTo="1" android:valueType="floatType" android:duration="234" android:interpolator="@interpolator/press" />
+            <objectAnimator android:propertyName="translationY" android:valueTo="0" android:valueType="floatType" android:duration="234" android:interpolator="@interpolator/press" />
+        </set>
+    </item>
+</selector>
